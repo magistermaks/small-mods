@@ -43,10 +43,14 @@ public class MotdProvider extends TextProvider {
 		registerLiteral("Iterating recursive transforms...");
 		registerLiteral("Calculating most probable deity to pray to...");
 		registerLiteral("Updating autopsy report...");
+		registerLiteral("HTTP 451: Unavailable For Legal Reasons!");
+		registerLiteral("HTTP 418: I'm a Teapot!");
+		registerLiteral("Assembling Java Bytecode...");
 
 		// personal
 		registerLiteral("Jwisia has a jar of dirt!");
 		registerLiteral("Skay sometimes visits us!");
+		registerLiteral("A Music Room of our own!");
 
 		// simples
 		registerLiteral("The power of Java compels you!");
@@ -147,7 +151,25 @@ public class MotdProvider extends TextProvider {
 		registerLiteral("Any% Glichless!");
 		registerLiteral("Sudo give @s coffee!");
 		registerLiteral("So unbecoming of a Goetia!");
-		registerLiteral("Execute order 66!");
+		registerLiteral("Execute order 67!");
+		registerLiteral("Viridescent!");
+		registerLiteral("A feast for Pazuzu!");
+		registerLiteral("Space king, king of space!");
+		registerLiteral("Must have been the wind...");
+		registerLiteral("Localized entirely within your kitchen!");
+		registerLiteral("Segalanya hanya ada di Jaya Abadi!");
+		registerLiteral("Every copy is personalized!");
+		registerLiteral("I will become back my money!");
+		registerLiteral("To shreds you say?!");
+		registerLiteral("Nicest gate I've met!");
+		registerLiteral("It insists upon itself!");
+		registerLiteral("Alone for 2,920 days!");
+		registerLiteral("This vexes me...");
+		registerLiteral("Flash of unstyled content!");
+		registerLiteral("Folray with a hint of Strantan!");
+		registerLiteral("Rubinare with a hint of Uvid!");
+		registerLiteral("Casualties: Unknown");
+		registerLiteral("Now avaible in Zima Blue!");
 	}
 
 	public Text pick() {

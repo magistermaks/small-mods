@@ -16,26 +16,8 @@ public class DeathHandler extends TextProvider implements ServerLivingEntityEven
 	}
 
 	public DeathHandler() {
-		registerLiteral("Your bones got scattered at");
 		registerLiteral("You died at");
-		registerLiteral("You got taken from this world at");
-		registerLiteral("You got entombed by your sins at");
-		registerLiteral("Death caught up to you at");
-		registerLiteral("You rest in peace at");
-		registerLiteral("Your incompetence materialized at");
-		registerLiteral("You abstracted at");
-		registerLiteral("You dissolved into The Void at");
-		registerLiteral("You finally reached peace at");
-		registerLiteral("You bathe in The Void at");
-		registerLiteral("Wake up, you died at");
-		registerLiteral("Go desecrate yourself at");
-		registerLiteral("You failed to break the cycle at");
-		registerLiteral("Pathetic... Now go! Try again at");
-		registerLiteral("Don't you sometimes just wonder..? Now wander to");
-		registerLiteral("Your are but a bug in maze, squashed at");
-		registerLiteral("Do you even listen to me? I said avoid ");
-		registerLiteral("Oh now! Don't you rage quit over this! Now go to ");
-		registerLiteral("So unbecoming of a pro! Go my minion! Collect you stuff at ");
+		registerLiteral("You perished at");
 	}
 
 	@Override
