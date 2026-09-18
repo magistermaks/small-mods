@@ -22,18 +22,19 @@ public class FishingBobberEntityMixin  {
 	@Inject(method = "tickFishingLogic", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/world/ServerWorld;spawnParticles(Lnet/minecraft/particle/ParticleEffect;DDDIDDDD)I", ordinal = 5))
 	void spawnHelpParticle(BlockPos pos, CallbackInfo ci) {
 		FishingBobberEntity bobber = (FishingBobberEntity) (Object) this;
-		ServerWorld serverWorld = (ServerWorld) bobber.getWorld();
 
-		if (!this.inOpenWater) {
-			return;
-		}
+		if (bobber.getEntityWorld() instanceof ServerWorld serverWorld) {
+			if (!this.inOpenWater) {
+				return;
+			}
 
-		float x = (float) bobber.getX();
-		float y = MathHelper.floor(bobber.getY()) + 1.4F;
-		float z = (float) bobber.getZ();
+			float x = (float) bobber.getX();
+			float y = MathHelper.floor(bobber.getY()) + 1.4F;
+			float z = (float) bobber.getZ();
 
-		if (bobber.getRandom().nextInt(4) == 0) {
-			serverWorld.spawnParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 1, 0.05, 0.17, 0.05, 0.5);
+			if (bobber.getRandom().nextInt(4) == 0) {
+				serverWorld.spawnParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 1, 0.05, 0.17, 0.05, 0.5);
+			}
 		}
 	}
 

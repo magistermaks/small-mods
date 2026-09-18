@@ -151,7 +151,7 @@ public class MotdProvider extends TextProvider {
 	}
 
 	public Text pick() {
-		Text version = Text.literal(MinecraftVersion.CURRENT.name()).formatted(Formatting.YELLOW);
+		Text version = Text.literal(MinecraftVersion.create().name()).formatted(Formatting.YELLOW);
 		return Text.empty().append(NAME).append(" (").append(version).append(")\n").append(get());
 	}
 

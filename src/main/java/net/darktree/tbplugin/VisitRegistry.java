@@ -21,7 +21,7 @@ public class VisitRegistry implements ServerPlayerEvents.Join, ServerPlayerEvent
 	@Override
 	public void onJoin(ServerPlayerEntity player) {
 		UUID self = player.getUuid();
-		MinecraftServer server = player.getServer();
+		MinecraftServer server = player.getEntityWorld().getServer();
 
 		// if we are not on the server for the first time
 		if (visits.containsKey(self) && server != null) {
