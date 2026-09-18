@@ -1,32 +1,31 @@
 package net.darktree.tbplugin;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.PlayerManager;
-import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.text.MutableText;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
-
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.players.PlayerList;
 import java.util.*;
 
 public class VisitRegistry implements ServerPlayerEvents.Join, ServerPlayerEvents.Leave {
 
 	private final Map<UUID, PlayerVisit> visits = new HashMap<>();
 
-	private PlayerVisit getVisit(ServerPlayerEntity player) {
-		return visits.computeIfAbsent(player.getUuid(), uuid -> new PlayerVisit(player.getNameForScoreboard()));
+	private PlayerVisit getVisit(ServerPlayer player) {
+		return visits.computeIfAbsent(player.getUUID(), uuid -> new PlayerVisit(player.getScoreboardName()));
 	}
 
 	@Override
-	public void onJoin(ServerPlayerEntity player) {
-		UUID self = player.getUuid();
-		MinecraftServer server = player.getEntityWorld().getServer();
+	public void onJoin(ServerPlayer player) {
+		UUID self = player.getUUID();
+		MinecraftServer server = player.level().getServer();
 
 		// if we are not on the server for the first time
 		if (visits.containsKey(self) && server != null) {
 			final long lastVisitTime = visits.get(self).end;
-			final PlayerManager manager = server.getPlayerManager();
+			final PlayerList manager = server.getPlayerList();
 
 			// get list of players that logged after we left
 			List<String> players = visits.entrySet().stream()
@@ -39,12 +38,12 @@ public class VisitRegistry implements ServerPlayerEvents.Join, ServerPlayerEvent
 
 			// only send the message if there is something to tell
 			if (!players.isEmpty()) {
-				MutableText enumeration = Text.literal("Since your last visit ");
+				MutableComponent enumeration = Component.literal("Since your last visit ");
 				int lastPlayerIndex = players.size() - 1;
 
 				// we need indexes to NOT append the ',' after the last entry
 				for (int i = 0; i <= lastPlayerIndex; i ++) {
-					enumeration.append(Text.literal(players.get(i)).formatted(Formatting.GOLD));
+					enumeration.append(Component.literal(players.get(i)).withStyle(ChatFormatting.GOLD));
 
 					if (i != lastPlayerIndex) {
 						enumeration.append(", ");
@@ -52,7 +51,7 @@ public class VisitRegistry implements ServerPlayerEvents.Join, ServerPlayerEvent
 				}
 
 				enumeration.append(" have been seen online.");
-				player.sendMessage(enumeration);
+				player.sendSystemMessage(enumeration);
 			}
 		}
 
@@ -60,7 +59,7 @@ public class VisitRegistry implements ServerPlayerEvents.Join, ServerPlayerEvent
 	}
 
 	@Override
-	public void onLeave(ServerPlayerEntity player) {
+	public void onLeave(ServerPlayer player) {
 		getVisit(player).leave();
 	}
 

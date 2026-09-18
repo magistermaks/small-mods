@@ -1,18 +1,18 @@
 package net.darktree.tbplugin;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.damage.DamageSource;
-import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.text.Style;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.LivingEntity;
 
 public class DeathHandler extends TextProvider implements ServerLivingEntityEvents.AfterDeath {
 
 	@Override
 	public Style getDefaultStyle() {
-		return Style.EMPTY.withFormatting(Formatting.GRAY);
+		return Style.EMPTY.applyFormat(ChatFormatting.GRAY);
 	}
 
 	public DeathHandler() {
@@ -22,15 +22,15 @@ public class DeathHandler extends TextProvider implements ServerLivingEntityEven
 
 	@Override
 	public void afterDeath(LivingEntity entity, DamageSource damageSource) {
-		if (entity instanceof ServerPlayerEntity player) {
+		if (entity instanceof ServerPlayer player) {
 			onPlayerDeath(player);
 		}
 	}
 
-	private void onPlayerDeath(ServerPlayerEntity player) {
-		Text pos = Text.literal(player.getBlockPos().toShortString()).formatted(Formatting.GOLD);
+	private void onPlayerDeath(ServerPlayer player) {
+		Component pos = Component.literal(player.blockPosition().toShortString()).withStyle(ChatFormatting.GOLD);
 
-		player.sendMessage(get().copy().append(" ").append(pos).append("."));
+		player.sendSystemMessage(get().copy().append(" ").append(pos).append("."));
 	}
 
 

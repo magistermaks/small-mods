@@ -1,37 +1,35 @@
 package net.darktree.tbplugin;
 
-import net.minecraft.text.Style;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
-import net.minecraft.util.math.random.Random;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.util.RandomSource;
 
-public class TextProvider implements Supplier<Text> {
+public class TextProvider implements Supplier<Component> {
 
-	private List<Supplier<Text>> texts = new ArrayList<>();
-	public Random random = Random.createThreadSafe();
+	private List<Supplier<Component>> texts = new ArrayList<>();
+	public RandomSource random = RandomSource.createThreadSafe();
 
 	public Style getDefaultStyle() {
 		return Style.EMPTY;
 	}
 
-	public void registerGenerated(Supplier<Text> supplier) {
+	public void registerGenerated(Supplier<Component> supplier) {
 		texts.add(supplier);
 	}
 
-	public void registerSimple(Text text) {
+	public void registerSimple(Component text) {
 		registerGenerated(() -> text);
 	}
 
 	public void registerLiteral(String literal) {
-		registerSimple(Text.literal(literal).setStyle(getDefaultStyle()));
+		registerSimple(Component.literal(literal).setStyle(getDefaultStyle()));
 	}
 
 	@Override
-	public Text get() {
+	public Component get() {
 		return texts.get(random.nextInt(texts.size())).get();
 	}
 

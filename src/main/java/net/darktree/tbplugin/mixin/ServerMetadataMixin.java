@@ -1,12 +1,12 @@
 package net.darktree.tbplugin.mixin;
 
 import net.darktree.tbplugin.Main;
-import net.minecraft.server.ServerMetadata;
-import net.minecraft.text.Text;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.status.ServerStatus;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 
-@Mixin(ServerMetadata.class)
+@Mixin(ServerStatus.class)
 public class ServerMetadataMixin {
 
 	/**
@@ -14,7 +14,7 @@ public class ServerMetadataMixin {
 	 * @reason return different value
 	 */
 	@Overwrite
-	public Text description() {
+	public Component description() {
 		return Main.getDescription();
 	}
 

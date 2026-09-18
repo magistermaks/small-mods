@@ -1,18 +1,17 @@
 package net.darktree.tbplugin;
 
-import net.minecraft.MinecraftVersion;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
-
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.util.function.Supplier;
+import net.minecraft.ChatFormatting;
+import net.minecraft.DetectedVersion;
+import net.minecraft.network.chat.Component;
 
 public class MotdProvider extends TextProvider {
 
-	public static final Text NAME = Text.literal("Slaves of Yggdrasil").formatted(Formatting.GOLD).formatted(Formatting.BOLD);
+	public static final Component NAME = Component.literal("Slaves of Yggdrasil").withStyle(ChatFormatting.GOLD).withStyle(ChatFormatting.BOLD);
 
-	private static Text runCommand(String cmd) {
+	private static Component runCommand(String cmd) {
 		try {
 			Process process = Runtime.getRuntime().exec(cmd);
 			BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
@@ -23,19 +22,19 @@ public class MotdProvider extends TextProvider {
 				output.append(line).append(" ");
 			}
 
-			return Text.literal(output.toString().trim());
+			return Component.literal(output.toString().trim());
 		} catch (Exception e) {
-			return Text.literal("Oops!").formatted(Formatting.RED);
+			return Component.literal("Oops!").withStyle(ChatFormatting.RED);
 		}
 	}
 
 	public MotdProvider() {
-		registerGenerated(() -> Text.literal("Over ").append(String.valueOf(random.nextInt(1000))).append(" gay furries online!"));
-		registerSimple(Text.literal("Darkness shall come forth and consume all").formatted(Formatting.OBFUSCATED));
-		registerSimple(Text.literal("Point of ").append(Text.literal("[[noreturn]]").formatted(Formatting.DARK_GRAY)).append("!"));
-		registerSimple(Text.literal("Runs on the linux kernel ").append(runCommand("uname -r")).append("!"));
-		registerSimple(Text.literal("The only winning move is ").append(Text.literal("not").formatted(Formatting.STRIKETHROUGH)).append(" to play!"));
-		registerSimple(Text.literal("[Hyperlink Blocked]").formatted(Formatting.RED));
+		registerGenerated(() -> Component.literal("Over ").append(String.valueOf(random.nextInt(1000))).append(" gay furries online!"));
+		registerSimple(Component.literal("Darkness shall come forth and consume all").withStyle(ChatFormatting.OBFUSCATED));
+		registerSimple(Component.literal("Point of ").append(Component.literal("[[noreturn]]").withStyle(ChatFormatting.DARK_GRAY)).append("!"));
+		registerSimple(Component.literal("Runs on the linux kernel ").append(runCommand("uname -r")).append("!"));
+		registerSimple(Component.literal("The only winning move is ").append(Component.literal("not").withStyle(ChatFormatting.STRIKETHROUGH)).append(" to play!"));
+		registerSimple(Component.literal("[Hyperlink Blocked]").withStyle(ChatFormatting.RED));
 
 		// loadings
 		registerLiteral("Reticulating the splines...");
@@ -172,9 +171,9 @@ public class MotdProvider extends TextProvider {
 		registerLiteral("Now avaible in Zima Blue!");
 	}
 
-	public Text pick() {
-		Text version = Text.literal(MinecraftVersion.create().name()).formatted(Formatting.YELLOW);
-		return Text.empty().append(NAME).append(" (").append(version).append(")\n").append(get());
+	public Component pick() {
+		Component version = Component.literal(DetectedVersion.tryDetectVersion().name()).withStyle(ChatFormatting.YELLOW);
+		return Component.empty().append(NAME).append(" (").append(version).append(")\n").append(get());
 	}
 
 }
