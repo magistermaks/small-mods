@@ -16,7 +16,6 @@ public class Main implements ModInitializer {
 	public static final String ID = "tbplugin";
 	public static final Logger LOGGER = LoggerFactory.getLogger(ID);
 	private static final MotdProvider MOTD = new MotdProvider();
-	private static final VisitRegistry VISITS = new VisitRegistry();
 	private static final DeathHandler DEATHS = new DeathHandler();
 
 	private static long startupTimeStamp = System.currentTimeMillis();
@@ -72,8 +71,6 @@ public class Main implements ModInitializer {
 			}
 		});
 
-		ServerPlayerEvents.JOIN.register(VISITS);
-		ServerPlayerEvents.LEAVE.register(VISITS);
 		ServerLivingEntityEvents.AFTER_DEATH.register(DEATHS);
 	}
 
