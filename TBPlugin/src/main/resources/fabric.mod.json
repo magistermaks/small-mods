@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "tbplugin",
+  "version": "${version}",
+  "name": "TBPlugin",
+  "description": "Plugin for the private dartree.net server",
+  "authors": [],
+  "contact": {},
+  "license": "Apache-2.0",
+  "icon": "assets/tbplugin/icon.png",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "net.darktree.tbplugin.Main"
+    ]
+  },
+  "mixins": [
+    "tbplugin.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "*"
+  }
+}

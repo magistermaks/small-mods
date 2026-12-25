@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "#minecraft:logs",
+    "X": "minecraft:furnace",
+    "C": "#minecraft:stone_crafting_materials"
+  },
+  "pattern": [
+    "###",
+    "#X#",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:smoker"
+  }
+}
