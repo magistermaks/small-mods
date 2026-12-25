@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "monoaudio",
+  "version": "${version}",
+  "name": "MonoAudio",
+  "description": "Disable stereo sound",
+  "authors": [
+    "magistermaks"
+  ],
+  "contact": {},
+  "license": "Apache-2.0",
+  "icon": "assets/monoaudio/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "net.darktree.mono.client.MonoAudioClient"
+    ]
+  },
+  "mixins": [
+    "monoaudio.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "*",
+    "fabric-api": "*",
+    "minecraft": "*"
+  }
+}
