@@ -2,6 +2,7 @@ package net.darktree.deathchest.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import net.darktree.deathchest.SmpDeathChest;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -25,12 +26,15 @@ public class InventoryMixin {
 	@Nullable
 	ItemEntity createDropStack(Player instance, ItemStack stack, final boolean randomly, final boolean thrown, Operation<@Nullable ItemEntity> original) {
 		ItemEntity drop = original.call(instance, stack, randomly, thrown);
+		final boolean apply = (drop != null) && !thrown;
 
-		if (drop != null && !thrown) {
+		if (apply && SmpDeathChest.CONFIG.extendPlayerLootLifetime) {
 			drop.setExtendedLifetime();
+		}
 
+		if (apply && SmpDeathChest.CONFIG.extraPlayerLootHealth >= 0) {
 			ItemEntityAccessor accessor = (ItemEntityAccessor) drop;
-			accessor.setHealth(accessor.getHealth() + 4);
+			accessor.setHealth(accessor.getHealth() + SmpDeathChest.CONFIG.extraPlayerLootHealth);
 		}
 
 		return drop;

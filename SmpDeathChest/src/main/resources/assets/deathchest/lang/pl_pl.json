@@ -1,8 +1,9 @@
 {
-    "message.deathchest.died": "Umarłeś na %s.",
+    "message.deathchest.died": "Umarłeś na %s. ",
     "message.deathchest.placed": "Twoja trumna jest gdzieś w okolicy.",
+    "message.deathchest.disabled": "",
 
-    "message.deathchest.failed_item": "Nie postawiono trumny, nie miałeś przy sobie skrzynki!",
-    "message.deathchest.failed_placement": "Nie postawiono trumny, teren był zbyt nierówny!",
-    "message.deathchest.failed_generic": "Nie postawiono trumny!"
+    "message.deathchest.failed.item": "Nie postawiono trumny, nie miałeś przy sobie skrzynki!",
+    "message.deathchest.failed.placement": "Nie postawiono trumny, teren był zbyt trudny!",
+    "message.deathchest.failed.generic": "Nie postawiono trumny!"
 }

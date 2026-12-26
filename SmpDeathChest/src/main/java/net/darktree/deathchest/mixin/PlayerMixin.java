@@ -3,9 +3,8 @@ package net.darktree.deathchest.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.darktree.deathchest.DeathChestPlacer;
-import net.minecraft.core.BlockPos;
+import net.darktree.deathchest.SmpDeathChest;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.OutgoingChatMessage;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -29,7 +28,13 @@ import java.awt.*;
 public abstract class PlayerMixin {
 
 	@Unique
-	private static final Component DIED = Component.translatable("message.deathchest.died");
+	private Component getDeathMessage(Component pos) {
+		if (SmpDeathChest.CONFIG.sendExactDeathPosition) {
+			return Component.translatable("message.deathchest.died", pos);
+		}
+
+		return Component.empty();
+	}
 
 	@Inject(
 			method = "dropEquipment",
@@ -46,9 +51,12 @@ public abstract class PlayerMixin {
 			Component pos = Component.literal(xyz).withColor(TextColor.GOLD);
 
 			Component chest = DeathChestPlacer.tryGenerate(player);
-			Component where = Component.translatable("message.deathchest.died", pos, chest).withColor(TextColor.GRAY);
+			Component where = getDeathMessage(pos);
+			Component merged = Component.empty().append(where).append(chest).withColor(TextColor.GRAY);
 
-			player.sendSystemMessage(where);
+			if (!merged.getString().isEmpty()) {
+				player.sendSystemMessage(merged);
+			}
 		}
 	}
 

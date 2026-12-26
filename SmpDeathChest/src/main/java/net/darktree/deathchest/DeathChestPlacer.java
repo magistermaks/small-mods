@@ -28,6 +28,7 @@ import java.util.List;
 public class DeathChestPlacer {
 
 	private static final Component PLACED = Component.translatable("message.deathchest.placed");
+	private static final Component DISABLED = Component.translatable("message.deathchest.disabled");
 	private static final Component FAILED_ITEM = Component.translatable("message.deathchest.failed.item");
 	private static final Component FAILED_PLACEMENT = Component.translatable("message.deathchest.failed.placement");
 	private static final Component FAILED_GENERIC = Component.translatable("message.deathchest.failed.generic");
@@ -198,6 +199,10 @@ public class DeathChestPlacer {
 	}
 
 	public static Component tryGenerate(ServerPlayer player) {
+		if (!SmpDeathChest.CONFIG.enableDeathChests) {
+			return DISABLED;
+		}
+
 		try {
 			return tryPlaceDeathChest(player);
 		} catch (Exception e) {
