@@ -27,7 +27,7 @@ public abstract class PlayerMixin {
 	@Unique
 	private Component getDeathMessage(Component pos) {
 		if (SmpDeathChest.CONFIG.sendExactDeathPosition) {
-			return Component.translatable("message.deathchest.died", pos);
+			return DeathChestPlacer.getTranslated("message.deathchest.died", pos);
 		}
 
 		return Component.empty();

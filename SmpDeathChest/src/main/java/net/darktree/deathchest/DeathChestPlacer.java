@@ -2,6 +2,7 @@ package net.darktree.deathchest;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,14 +26,17 @@ import java.util.List;
 @NullMarked
 public class DeathChestPlacer {
 
-	private static final Component PLACED = Component.translatable("message.deathchest.placed");
-	private static final Component PARTIAL = Component.translatable("message.deathchest.partial");
+	public static Component getTranslated(String key, Object... args) {
+		return Component.translatableWithFallback(key, Language.getInstance().getOrDefault(key), args);
+	}
 
-	private static final Component DISABLED = Component.translatable("message.deathchest.disabled");
-	private static final Component FAILED_ITEM = Component.translatable("message.deathchest.failed.item");
-	private static final Component FAILED_UNNECESSARY = Component.translatable("message.deathchest.failed.unnecessary");
-	private static final Component FAILED_PLACEMENT = Component.translatable("message.deathchest.failed.placement");
-	private static final Component FAILED_GENERIC = Component.translatable("message.deathchest.failed.generic");
+	private static final Component PLACED = getTranslated("message.deathchest.placed");
+	private static final Component PARTIAL = getTranslated("message.deathchest.partial");
+	private static final Component DISABLED = getTranslated("message.deathchest.disabled");
+	private static final Component FAILED_ITEM = getTranslated("message.deathchest.failed.item");
+	private static final Component FAILED_UNNECESSARY = getTranslated("message.deathchest.failed.unnecessary");
+	private static final Component FAILED_PLACEMENT = getTranslated("message.deathchest.failed.placement");
+	private static final Component FAILED_GENERIC = getTranslated("message.deathchest.failed.generic");
 
 	private static final Vec3i[] OFFSETS = {
 			new Vec3i(0, 0, 0),
