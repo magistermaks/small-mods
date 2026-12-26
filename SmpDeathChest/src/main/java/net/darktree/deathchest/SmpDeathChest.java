@@ -5,7 +5,7 @@ import net.fabricmc.api.ModInitializer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.item.Item;
 import org.jspecify.annotations.NullMarked;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,7 +22,9 @@ public final class SmpDeathChest implements ModInitializer {
 		return Identifier.fromNamespaceAndPath(ID, name);
 	}
 
-	public static final TagKey<Block> CHESTS = TagKey.create(Registries.BLOCK, id("chests"));
+	public static final TagKey<Item> CHESTS = TagKey.create(Registries.ITEM, id("chests"));
+	public static final TagKey<Item> KEEP = TagKey.create(Registries.ITEM, id("keep"));
+	public static final TagKey<Item> DROP = TagKey.create(Registries.ITEM, id("drop"));
 
 	@Override
 	public void onInitialize() {

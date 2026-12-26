@@ -81,10 +81,8 @@ public class DeathChestPlacer {
 				continue;
 			}
 
-			if (stack.getItem() instanceof BlockItem item) {
-				if (item.getBlock().defaultBlockState().is(SmpDeathChest.CHESTS)) {
-					return stack;
-				}
+			if (stack.is(SmpDeathChest.CHESTS) && stack.getItem() instanceof BlockItem item) {
+				return stack;
 			}
 		}
 

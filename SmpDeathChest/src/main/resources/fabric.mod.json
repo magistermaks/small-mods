@@ -2,7 +2,7 @@
     "schemaVersion": 1,
     "id": "deathchest",
     "version": "${version}",
-    "name": "Simple Deathchest",
+    "name": "Forgive Me Death",
     "description": "A configurable compromise between vanilla and keep-inventory",
     "authors": [],
     "contact": {},

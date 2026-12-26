@@ -9,7 +9,7 @@
     "message.deathchest.failed.placement": "Nie postawiono trumny, teren był zbyt trudny!",
     "message.deathchest.failed.generic": "Nie postawiono trumny!",
 
-    "config.deathchest.title": "Deathchest Config",
+    "config.deathchest.title": "Forgive Me Death Config",
     "config.deathchest.option.extendPlayerLootLifetime": "Wydłuż czas znikania przedmiotów",
     "config.deathchest.option.extendPlayerLootLifetime.tooltip": "Wydłuża czas, po którym znikają przedmioty upuszczone w momencie śmierci – z 5 do 10 minut.",
     "config.deathchest.option.sendExactDeathPosition": "Pokaż współrzędne śmierci",

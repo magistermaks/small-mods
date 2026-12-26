@@ -13,11 +13,12 @@ public class InventoryHelper {
 
 	public record Slot(ItemStack stack, int index) {}
 
-	private static void appendSlots(List<Slot> slots, Inventory inventory, int min, int max) {
+	private static void appendSlots(List<Slot> slots, Inventory inventory, int min, int max, boolean drop) {
 		for (int i = min; i < max; i ++) {
 			final ItemStack stack = inventory.getItem(i);
+			final boolean add = (drop && !stack.is(SmpDeathChest.KEEP)) || (!drop && stack.is(SmpDeathChest.DROP));
 
-			if (!stack.isEmpty()) {
+			if (!stack.isEmpty() && add) {
 				slots.add(new Slot(stack, i));
 			}
 		}
@@ -30,17 +31,9 @@ public class InventoryHelper {
 		final int mainEnd = inventory.getNonEquipmentItems().size();
 		final int equipmentEnd = inventory.getContainerSize();
 
-		if (SmpDeathChest.CONFIG.dropHotbar) {
-			appendSlots(slots, inventory, 0, hotbarEnd);
-		}
-
-		if (SmpDeathChest.CONFIG.dropInventory) {
-			appendSlots(slots, inventory, hotbarEnd, mainEnd);
-		}
-
-		if (SmpDeathChest.CONFIG.dropEquipment) {
-			appendSlots(slots, inventory, mainEnd, equipmentEnd);
-		}
+		appendSlots(slots, inventory, 0, hotbarEnd, SmpDeathChest.CONFIG.dropHotbar);
+		appendSlots(slots, inventory, hotbarEnd, mainEnd, SmpDeathChest.CONFIG.dropInventory);
+		appendSlots(slots, inventory, mainEnd, equipmentEnd, SmpDeathChest.CONFIG.dropEquipment);
 
 		return slots;
 	}
