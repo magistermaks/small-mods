@@ -1,14 +1,14 @@
 {
     "schemaVersion": 1,
-    "id": "smp_death_chest",
+    "id": "deathchest",
     "version": "${version}",
     "name": "SmpDeathChest",
     "description": "A configurable compromise between vanilla and keep-inventory",
     "authors": [],
     "contact": {},
     "license": "Apache 2",
-    "icon": "assets/smp_death_chest/icon.png",
-    "environment": "server",
+    "icon": "assets/deathchest/icon.png",
+    "environment": "*",
     "entrypoints": {
         "main": [
             "net.darktree.deathchest.SmpDeathChest"
