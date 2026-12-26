@@ -3,6 +3,7 @@ package net.darktree.deathchest.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.darktree.deathchest.DeathChestPlacer;
+import net.darktree.deathchest.InventoryHelper;
 import net.darktree.deathchest.SmpDeathChest;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
@@ -69,13 +70,13 @@ public abstract class PlayerMixin {
 	)
 	void wrapDropAll(Inventory inventory, Operation<Void> original) {
 
-		InventoryAccessor accessor = (InventoryAccessor) inventory;
-		Inventory copy = new Inventory((Player) (Object) this, new EntityEquipment());
+		final var slots = InventoryHelper.extractDroppedSlots(inventory);
+		final Inventory copy = new Inventory((Player) (Object) this, new EntityEquipment());
 
-		// copy inventory
-		for (int i = Inventory.getSelectionSize(); i < accessor.getItems().size(); i ++) {
-			copy.setItem(i, inventory.getItem(i));
-			inventory.setItem(i, ItemStack.EMPTY);
+		// move dropped stacks
+		for (var slot : slots) {
+			copy.setItem(slot.index(), slot.stack());
+			inventory.setItem(slot.index(), ItemStack.EMPTY);
 		}
 
 		// skips equipment while preserving most of the original code path

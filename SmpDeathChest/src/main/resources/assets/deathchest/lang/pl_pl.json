@@ -4,6 +4,7 @@
     "message.deathchest.disabled": "",
 
     "message.deathchest.failed.item": "Nie postawiono trumny, nie miałeś przy sobie skrzynki!",
+    "message.deathchest.failed.unnecessary": "Nie postawiono trumny, nie miałeś przy sobie żadnych przedmiotów.",
     "message.deathchest.failed.placement": "Nie postawiono trumny, teren był zbyt trudny!",
     "message.deathchest.failed.generic": "Nie postawiono trumny!"
 }

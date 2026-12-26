@@ -30,6 +30,7 @@ public class DeathChestPlacer {
 	private static final Component PLACED = Component.translatable("message.deathchest.placed");
 	private static final Component DISABLED = Component.translatable("message.deathchest.disabled");
 	private static final Component FAILED_ITEM = Component.translatable("message.deathchest.failed.item");
+	private static final Component FAILED_UNNECESSARY = Component.translatable("message.deathchest.failed.unnecessary");
 	private static final Component FAILED_PLACEMENT = Component.translatable("message.deathchest.failed.placement");
 	private static final Component FAILED_GENERIC = Component.translatable("message.deathchest.failed.generic");
 
@@ -143,16 +144,16 @@ public class DeathChestPlacer {
 	}
 
 	private static void moveItemsInto(Inventory inventory, Container container) {
-		InventoryAccessor accessor = (InventoryAccessor) inventory;
 
+		var slots = InventoryHelper.extractDroppedSlots(inventory);
 		int target = 0;
 
-		for (int i = Inventory.getSelectionSize(); i < accessor.getItems().size(); i ++) {
-			ItemStack taken = inventory.getItem(i);
+		for (var slot : slots) {
+			ItemStack taken = slot.stack();
 
 			if (!taken.isEmpty()) {
 				container.setItem(target, taken);
-				inventory.setItem(i, ItemStack.EMPTY);
+				inventory.setItem(slot.index(), ItemStack.EMPTY);
 
 				target ++;
 			}
@@ -165,6 +166,10 @@ public class DeathChestPlacer {
 
 	private static Component tryPlaceDeathChest(ServerPlayer player) {
 		ServerLevel level = player.level();
+
+		if (InventoryHelper.extractDroppedSlots(player.getInventory()).isEmpty()) {
+			return FAILED_UNNECESSARY;
+		}
 
 		final ItemStack stack = findChestStack(player.getInventory());
 		if (stack == null) {

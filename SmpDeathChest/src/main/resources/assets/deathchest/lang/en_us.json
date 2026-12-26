@@ -4,6 +4,7 @@
     "message.deathchest.disabled": "",
 
     "message.deathchest.failed.item": "No death chest placed, you had no chest!",
+    "message.deathchest.failed.unnecessary": "No death chest placed, there were no items to store.",
     "message.deathchest.failed.placement": "No death chest placed, the terrain was too rough!",
     "message.deathchest.failed.generic": "No death chest placed!"
 }
