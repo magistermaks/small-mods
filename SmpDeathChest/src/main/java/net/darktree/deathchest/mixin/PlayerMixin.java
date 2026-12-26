@@ -9,10 +9,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EntityEquipment;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.NullMarked;
 import org.spongepowered.asm.mixin.Debug;
 import org.spongepowered.asm.mixin.Mixin;
@@ -68,18 +66,9 @@ public abstract class PlayerMixin {
 	)
 	void wrapDropAll(Inventory inventory, Operation<Void> original) {
 
-		final var slots = InventoryHelper.extractDroppedSlots(inventory);
-		final Inventory copy = new Inventory((Player) (Object) this, new EntityEquipment());
-
-		// move dropped stacks
-		for (var slot : slots) {
-			copy.setItem(slot.index(), slot.stack());
-			inventory.setItem(slot.index(), ItemStack.EMPTY);
-		}
-
-		// skips equipment while preserving most of the original code path
-		original.call(copy);
-
+		// The 'kept' stacks are kept in the original inventory and then transferred
+		// to new player on respawn. While the 'dropped' stacks follow the normal vanilla code path.
+		original.call(InventoryHelper.moveDroppedSlotsIntoCopy(inventory));
 	}
 
 }

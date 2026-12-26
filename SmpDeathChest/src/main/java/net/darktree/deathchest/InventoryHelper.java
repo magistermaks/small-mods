@@ -1,5 +1,6 @@
 package net.darktree.deathchest;
 
+import net.minecraft.world.entity.EntityEquipment;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.NullMarked;
@@ -42,6 +43,18 @@ public class InventoryHelper {
 		}
 
 		return slots;
+	}
+
+	public static Inventory moveDroppedSlotsIntoCopy(Inventory inventory) {
+		final Inventory copy = new Inventory(inventory.player, new EntityEquipment());
+
+		// move dropped stacks
+		for (var slot : extractDroppedSlots(inventory)) {
+			copy.setItem(slot.index(), slot.stack());
+			inventory.setItem(slot.index(), ItemStack.EMPTY);
+		}
+
+		return copy;
 	}
 
 }
