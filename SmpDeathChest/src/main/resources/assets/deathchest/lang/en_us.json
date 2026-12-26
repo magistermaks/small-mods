@@ -1,6 +1,7 @@
 {
     "message.deathchest.died": "You died at %s. ",
     "message.deathchest.placed": "Your death chest was placed nearby.",
+    "message.deathchest.partial": "Your death chest was placed nearby, but not all item fit into it!",
     "message.deathchest.disabled": "",
 
     "message.deathchest.failed.item": "No death chest placed, you had no chest!",

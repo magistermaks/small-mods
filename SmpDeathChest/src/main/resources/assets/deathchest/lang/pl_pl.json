@@ -1,6 +1,7 @@
 {
     "message.deathchest.died": "Umarłeś na %s. ",
     "message.deathchest.placed": "Twoja trumna jest gdzieś w okolicy.",
+    "message.deathchest.partial": "Twoja trumna jest gdzieś w okolicy, ale nie wszystko się do niej zmieściło!",
     "message.deathchest.disabled": "",
 
     "message.deathchest.failed.item": "Nie postawiono trumny, nie miałeś przy sobie skrzynki!",
