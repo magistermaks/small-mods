@@ -9,6 +9,10 @@
     "message.deathchest.failed.placement": "Nie postawiono trumny, teren był zbyt trudny!",
     "message.deathchest.failed.generic": "Nie postawiono trumny!",
 
+    "tag.item.deathchest.chests": "Skrzynka umarlaka",
+    "tag.item.deathchest.drop": "Zawsze upuszczany przy śmierci",
+    "tag.item.deathchest.keep": "Zawsze zachowywany przy śmierci",
+
     "config.deathchest.title": "Forgive Me Death Config",
     "config.deathchest.option.extendPlayerLootLifetime": "Wydłuż czas znikania przedmiotów",
     "config.deathchest.option.extendPlayerLootLifetime.tooltip": "Wydłuża czas, po którym znikają przedmioty upuszczone w momencie śmierci – z 5 do 10 minut.",

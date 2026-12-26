@@ -9,6 +9,10 @@
     "message.deathchest.failed.placement": "No death chest placed, the terrain was too rough!",
     "message.deathchest.failed.generic": "No death chest placed!",
 
+    "tag.item.deathchest.chests": "Death Chest",
+    "tag.item.deathchest.drop": "Always dropped on death",
+    "tag.item.deathchest.keep": "Always kept on death",
+
     "config.deathchest.title": "Forgive Me Death Config",
     "config.deathchest.option.extendPlayerLootLifetime": "Extend Despawn Timer",
     "config.deathchest.option.extendPlayerLootLifetime.tooltip": "Extends the despawn timer of items dropped on death from 5 to 10 minutes.",

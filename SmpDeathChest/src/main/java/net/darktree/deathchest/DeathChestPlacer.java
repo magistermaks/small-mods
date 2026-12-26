@@ -100,7 +100,9 @@ public class DeathChestPlacer {
 			BlockState state = level.getBlockState(target);
 			int score = 0;
 
-			if (state.isAir() || state.getFluidState().is(Fluids.FLOWING_WATER)) {
+			boolean isFlowing = !state.getFluidState().isEmpty() && !state.getFluidState().isFull();
+
+			if (state.isAir() || isFlowing) {
 				score += 100;
 			} else {
 				if (state.is(BlockTags.REPLACEABLE)) {
@@ -143,7 +145,7 @@ public class DeathChestPlacer {
 			state = bi.getBlock().defaultBlockState();
 		}
 
-		if (state.hasProperty(BlockStateProperties.WATERLOGGED) && old.getFluidState().is(Fluids.WATER)) {
+		if (state.hasProperty(BlockStateProperties.WATERLOGGED) && old.getFluidState().is(Fluids.WATER) && old.getFluidState().isFull()) {
 			state = state.setValue(BlockStateProperties.WATERLOGGED, true);
 		}
 
