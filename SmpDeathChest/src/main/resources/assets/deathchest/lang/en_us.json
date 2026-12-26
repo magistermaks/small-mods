@@ -7,5 +7,19 @@
     "message.deathchest.failed.item": "No death chest placed, you had no chest!",
     "message.deathchest.failed.unnecessary": "No death chest placed, there were no items to store.",
     "message.deathchest.failed.placement": "No death chest placed, the terrain was too rough!",
-    "message.deathchest.failed.generic": "No death chest placed!"
+    "message.deathchest.failed.generic": "No death chest placed!",
+
+    "config.deathchest.title": "Deathchest Config",
+    "config.deathchest.option.extendPlayerLootLifetime": "Extend Despawn Timer",
+    "config.deathchest.option.extendPlayerLootLifetime.tooltip": "Extends the despawn timer of items dropped on death from 5 to 10 minutes.",
+    "config.deathchest.option.sendExactDeathPosition": "Show Death Position",
+    "config.deathchest.option.sendExactDeathPosition.tooltip": "Send a message to the player, upon their death, with their exact death coordinates.",
+    "config.deathchest.option.enableDeathChests": "Enable Death Chests",
+    "config.deathchest.option.enableDeathChests.tooltip": "If a player has a death chest in their inventory, place it and put the would-be-dropped items into it.",
+    "config.deathchest.option.dropEquipment": "Drop Equipment Items",
+    "config.deathchest.option.dropEquipment.tooltip": "Drop (store in death chest) player's equipment on death (armor, offhand, etc.). When set to 'No' those items are retain on death, as if 'keep inventory' was enabled.",
+    "config.deathchest.option.dropInventory": "Drop Inventory Items",
+    "config.deathchest.option.dropInventory.tooltip": "Drop (store in death chest) player's inventory on death (27 slots). When set to 'No' those items are retain on death, as if 'keep inventory' was enabled.",
+    "config.deathchest.option.dropHotbar": "Drop Hotbar Items",
+    "config.deathchest.option.dropHotbar.tooltip": "Drop (store in death chest) player's hotbar on death (9 slots). When set to 'No' those items are retain on death, as if 'keep inventory' was enabled."
 }

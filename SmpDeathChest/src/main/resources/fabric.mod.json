@@ -2,7 +2,7 @@
     "schemaVersion": 1,
     "id": "deathchest",
     "version": "${version}",
-    "name": "SmpDeathChest",
+    "name": "Simple Deathchest",
     "description": "A configurable compromise between vanilla and keep-inventory",
     "authors": [],
     "contact": {},
@@ -12,6 +12,9 @@
     "entrypoints": {
         "main": [
             "net.darktree.deathchest.SmpDeathChest"
+        ],
+        "modmenu": [
+            "net.darktree.deathchest.config.Menu"
         ]
     },
     "mixins": [

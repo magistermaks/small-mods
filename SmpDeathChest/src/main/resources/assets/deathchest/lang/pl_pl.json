@@ -7,5 +7,19 @@
     "message.deathchest.failed.item": "Nie postawiono trumny, nie miałeś przy sobie skrzynki!",
     "message.deathchest.failed.unnecessary": "Nie postawiono trumny, nie miałeś przy sobie żadnych przedmiotów.",
     "message.deathchest.failed.placement": "Nie postawiono trumny, teren był zbyt trudny!",
-    "message.deathchest.failed.generic": "Nie postawiono trumny!"
+    "message.deathchest.failed.generic": "Nie postawiono trumny!",
+
+    "config.deathchest.title": "Deathchest Config",
+    "config.deathchest.option.extendPlayerLootLifetime": "Wydłuż czas znikania przedmiotów",
+    "config.deathchest.option.extendPlayerLootLifetime.tooltip": "Wydłuża czas, po którym znikają przedmioty upuszczone w momencie śmierci – z 5 do 10 minut.",
+    "config.deathchest.option.sendExactDeathPosition": "Pokaż współrzędne śmierci",
+    "config.deathchest.option.sendExactDeathPosition.tooltip": "Wyślij graczowi wiadomość w momencie jego śmierci, podając dokładne współrzędne, na których zginął.",
+    "config.deathchest.option.enableDeathChests": "Włącz trumny",
+    "config.deathchest.option.enableDeathChests.tooltip": "Jeśli gracz ma w ekwipunku skrzynkę, zostanie ona postawiona, a przedmioty, które były by inaczej upuszczone, zostaną do niej włożone.",
+    "config.deathchest.option.dropEquipment": "Upuść narzędzia",
+    "config.deathchest.option.dropEquipment.tooltip": "Upuść (lub schowaj do skrzynki) narzędzia gracza (zborja, offhand, itd.) podczas śmierci. Gdy ta opcja ustawiona zostanie na 'Nie' przedmioty te pozostaną w ekwipunku po śmierci, jak gdyby 'keep inventory' było włączone.",
+    "config.deathchest.option.dropInventory": "Upuść ekwipunek",
+    "config.deathchest.option.dropInventory.tooltip": "Upuść (lub schowaj do skrzynki) ekwipunek gracza (27 głównych slotów) podczas śmierci. Gdy ta opcja ustawiona zostanie na 'Nie' przedmioty te pozostaną w ekwipunku po śmierci, jak gdyby 'keep inventory' było włączone.",
+    "config.deathchest.option.dropHotbar": "Upuść pasek podręczny",
+    "config.deathchest.option.dropHotbar.tooltip": "Upuść (lub schowaj do skrzynki) pasek podręczny gracza (9 dolnych slotów) podczas śmierci. Gdy ta opcja ustawiona zostanie na 'Nie' przedmioty te pozostaną w ekwipunku po śmierci, jak gdyby 'keep inventory' było włączone."
 }
