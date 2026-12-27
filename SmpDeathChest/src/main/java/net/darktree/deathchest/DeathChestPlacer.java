@@ -94,8 +94,21 @@ public class DeathChestPlacer {
 	}
 
 	private static void scanLayer(ServerLevel level, BlockPos origin, ScanResult result) {
+
+		if (origin.getY() < level.getMinY()) {
+			origin = origin.atY(level.getMinY());
+		}
+
+		if (origin.getY() > level.getMaxY()) {
+			origin = origin.atY(level.getMaxY());
+		}
+
 		for (Vec3i offset : OFFSETS) {
 			BlockPos target = origin.offset(offset);
+
+			if (!level.getWorldBorder().isWithinBounds(target) || !level.isInWorldBounds(target)) {
+				continue;
+			}
 
 			BlockState state = level.getBlockState(target);
 			int score = 0;
