@@ -21,9 +21,9 @@
     "config.deathchest.option.enableDeathChests": "Enable Death Chests",
     "config.deathchest.option.enableDeathChests.tooltip": "If a player has a death chest in their inventory, place it and put the would-be-dropped items into it.",
     "config.deathchest.option.dropEquipment": "Drop Equipment Items",
-    "config.deathchest.option.dropEquipment.tooltip": "Drop (store in death chest) player's equipment on death (armor, offhand, etc.). When set to 'No' those items are retain on death, as if 'keep inventory' was enabled.",
+    "config.deathchest.option.dropEquipment.tooltip": "Drop (store in death chest) player's equipment on death (armor, offhand, etc.). When set to 'No' those items are retained on death, as if 'keep inventory' was enabled.",
     "config.deathchest.option.dropInventory": "Drop Inventory Items",
-    "config.deathchest.option.dropInventory.tooltip": "Drop (store in death chest) player's inventory on death (27 slots). When set to 'No' those items are retain on death, as if 'keep inventory' was enabled.",
+    "config.deathchest.option.dropInventory.tooltip": "Drop (store in death chest) player's inventory on death (27 slots). When set to 'No' those items are retained on death, as if 'keep inventory' was enabled.",
     "config.deathchest.option.dropHotbar": "Drop Hotbar Items",
-    "config.deathchest.option.dropHotbar.tooltip": "Drop (store in death chest) player's hotbar on death (9 slots). When set to 'No' those items are retain on death, as if 'keep inventory' was enabled."
+    "config.deathchest.option.dropHotbar.tooltip": "Drop (store in death chest) player's hotbar on death (9 slots). When set to 'No' those items are retained on death, as if 'keep inventory' was enabled."
 }
