@@ -34,7 +34,6 @@ public class MotdProvider extends TextProvider {
 		registerGenerated(() -> Component.literal("Over ").append(String.valueOf(random.nextInt(1000))).append(" gay furries online!"));
 		registerSimple(Component.literal("Darkness shall come forth and consume all").withStyle(ChatFormatting.OBFUSCATED));
 		registerSimple(Component.literal("Point of ").append(Component.literal("[[noreturn]]").withStyle(ChatFormatting.DARK_GRAY)).append("!"));
-		registerSimple(Component.literal("Runs on the linux kernel ").append(runCommand("uname -r")).append("!"));
 		registerSimple(Component.literal("The only winning move is ").append(Component.literal("not").withStyle(ChatFormatting.STRIKETHROUGH)).append(" to play!"));
 		registerSimple(Component.literal("[Hyperlink Blocked]").withStyle(ChatFormatting.RED));
 
@@ -47,6 +46,7 @@ public class MotdProvider extends TextProvider {
 		registerLiteral("HTTP 451: Unavailable For Legal Reasons!");
 		registerLiteral("HTTP 418: I'm a Teapot!");
 		registerLiteral("Assembling Java Bytecode...");
+		registerLiteral("Runs on the Linux Kernel!");
 
 		// personal
 		registerLiteral("Jwisia has a jar of dirt!");
@@ -171,11 +171,18 @@ public class MotdProvider extends TextProvider {
 		registerLiteral("Rubinare with a hint of Uvid!");
 		registerLiteral("Casualties: Unknown");
 		registerLiteral("Now avaible in Zima Blue!");
+		registerLiteral("Now and forever!");
+		registerLiteral("Genuine stupidity!");
+		registerLiteral("Evviva L’arte!");
 	}
 
-	public Component pick() {
+	public Component getName() {
 		Component version = Component.literal(DetectedVersion.tryDetectVersion().name()).withStyle(ChatFormatting.YELLOW);
-		return Component.empty().append(NAME).append(" (").append(version).append(")\n").append(get());
+		return Component.empty().append(NAME).append(" (").append(version).append(")\n");
+	}
+
+	public Component getMotd() {
+		return get();
 	}
 
 }

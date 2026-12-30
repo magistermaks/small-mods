@@ -23,7 +23,9 @@ public class Main implements ModInitializer {
 	private static long lastTabListUpdate = 0;
 
 	public static Component getDescription() {
-		return MOTD.pick();
+		Component component = MOTD.getMotd();
+		LOGGER.info("Received server MOTD request, replied with '{}'", component.getString());
+		return Component.empty().append(MOTD.getName()).append(component);
 	}
 
 	private String durationToString(long seconds) {
