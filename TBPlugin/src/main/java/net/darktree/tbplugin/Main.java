@@ -8,15 +8,16 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundTabListPacket;
 import net.minecraft.server.MinecraftServer;
+import org.jspecify.annotations.NullMarked;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+@NullMarked
 public class Main implements ModInitializer {
 
 	public static final String ID = "tbplugin";
 	public static final Logger LOGGER = LoggerFactory.getLogger(ID);
 	private static final MotdProvider MOTD = new MotdProvider();
-	private static final DeathHandler DEATHS = new DeathHandler();
 
 	private static long startupTimeStamp = System.currentTimeMillis();
 	private static long lastTabListUpdate = 0;
@@ -70,8 +71,6 @@ public class Main implements ModInitializer {
 				server.getPlayerList().broadcastAll(new ClientboundTabListPacket(header, Component.empty()));
 			}
 		});
-
-		ServerLivingEntityEvents.AFTER_DEATH.register(DEATHS);
 	}
 
 }

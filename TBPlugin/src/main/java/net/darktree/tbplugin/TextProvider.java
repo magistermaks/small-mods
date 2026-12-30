@@ -6,7 +6,9 @@ import java.util.function.Supplier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.RandomSource;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 public class TextProvider implements Supplier<Component> {
 
 	private List<Supplier<Component>> texts = new ArrayList<>();

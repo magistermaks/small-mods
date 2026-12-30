@@ -6,7 +6,9 @@ import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.DetectedVersion;
 import net.minecraft.network.chat.Component;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 public class MotdProvider extends TextProvider {
 
 	public static final Component NAME = Component.literal("Slaves of Yggdrasil").withStyle(ChatFormatting.GOLD).withStyle(ChatFormatting.BOLD);
