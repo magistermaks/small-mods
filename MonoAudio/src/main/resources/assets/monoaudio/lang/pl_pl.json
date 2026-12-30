@@ -1,0 +1,7 @@
+{
+    "options.directionalAudio.mono": "Mono",
+    "options.directionalAudio.off": "Stereo",
+    "options.directionalAudio.on": "HRTF",
+
+    "options.directionalAudio.mono.tooltip": "Wyłącz kierunkowość dźwięku. Na dźwięk będzie wpływać jedynie wzajemnego położenie źródeła dźwięku i gracza."
+}

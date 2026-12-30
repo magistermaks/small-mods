@@ -20,8 +20,8 @@
     "monoaudio.mixins.json"
   ],
   "depends": {
-    "fabricloader": "*",
+    "fabricloader": ">=0.19.3",
     "fabric-api": "*",
-    "minecraft": "*"
+    "minecraft": ">=26.4.0"
   }
 }

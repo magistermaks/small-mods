@@ -45,7 +45,7 @@ public class GameOptionsMixin {
 		this.directionalAudio = new OptionInstance<SoundMode>("options.directionalAudio", GameOptionsMixin::getTooltip, GameOptionsMixin::getComponent, MODES, SoundMode.STEREO, value -> {
 			SoundManager soundManager = minecraft.getSoundManager();
 			soundManager.reload();
-			soundManager.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+			soundManager.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 
 			// this then enables or disables our hooks
 			MonoAudioClient.useMonoAudio = (value == SoundMode.MONO);
